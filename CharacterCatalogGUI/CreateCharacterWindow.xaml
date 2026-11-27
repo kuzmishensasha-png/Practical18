@@ -1,0 +1,36 @@
+<Window x:Class="CharacterCatalogGUI.CreateCharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Створення персонажа" Height="560" Width="470"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#171B27">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="НОВИЙ ПЕРСОНАЖ" Foreground="#F0EDE5" FontSize="22" FontWeight="Bold"/>
+            <TextBlock Text="Додайте власного персонажа до локального каталогу" Foreground="#AAB4C5" Margin="0,5,0,15"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Ім'я" Foreground="#F0EDE5"/><TextBox x:Name="NameBox" Margin="0,4,0,12" Padding="8"/>
+                <TextBlock Text="Опис" Foreground="#F0EDE5"/><TextBox x:Name="DescriptionBox" Margin="0,4,0,12" Padding="8" Height="75" AcceptsReturn="True" TextWrapping="Wrap"/>
+                <TextBlock Text="Стихія" Foreground="#F0EDE5"/><ComboBox x:Name="VisionBox" Margin="0,4,0,12" Padding="7" SelectedIndex="0">
+                    <ComboBoxItem Content="Pyro"/><ComboBoxItem Content="Hydro"/><ComboBoxItem Content="Anemo"/><ComboBoxItem Content="Electro"/><ComboBoxItem Content="Dendro"/><ComboBoxItem Content="Cryo"/><ComboBoxItem Content="Geo"/><ComboBoxItem Content="None"/>
+                </ComboBox>
+                <TextBlock Text="Тип зброї" Foreground="#F0EDE5"/><ComboBox x:Name="WeaponBox" Margin="0,4,0,12" Padding="7" SelectedIndex="0">
+                    <ComboBoxItem Content="Sword"/><ComboBoxItem Content="Claymore"/><ComboBoxItem Content="Polearm"/><ComboBoxItem Content="Bow"/><ComboBoxItem Content="Catalyst"/>
+                </ComboBox>
+                <TextBlock Text="Рідкість (1–5)" Foreground="#F0EDE5"/><ComboBox x:Name="RarityBox" Margin="0,4,0,12" Padding="7" SelectedIndex="4">
+                    <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/><ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                </ComboBox>
+                <TextBlock Text="Посилання на зображення (необов'язково)" Foreground="#F0EDE5"/><TextBox x:Name="ImageUrlBox" Margin="0,4,0,12" Padding="8"/>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Скасувати" Width="110" Padding="8" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <Button Content="Створити" Width="110" Padding="8" Background="#C9A96E" Click="Create_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
